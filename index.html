@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAGEBAIT // AISHA Edition</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shell {
+    width: 100%;
+    max-width: 650px;
+    background: #121112;
+    border: 1px solid #676666;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #7c6868;
+    padding-bottom: 15px;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span, h1 span {
+    color: #bd8be0;
+}
+
+.tag, .hint, .foot {
+    color: #c3b7b7;
+    font-size: 11px;
+}
+
+.kicker {
+    color: #c362f3;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+h1 {
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.desc {
+    color: #b38fe9;
+    line-height: 1.6;
+}
+
+.screen {
+    display: none;
+}
+
+#welcome {
+    display: block;
+}
+
+.screen:target {
+    display: block;
+}
+
+body:has(.screen:target) #welcome {
+    display: none;
+}
+
+body:has(#welcome:target) #welcome {
+    display: block;
+}
+
+.start, .next, .restart {
+    display: inline-block;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.start, .next {
+    background: #a758bc;
+    color: white;
+}
+
+.restart {
+    background: white;
+    color: black;
+}
+
+.start:hover, .next:hover, .restart:hover {
+    opacity: 0.8;
+}
+
+.progressrow {
+    display: flex;
+    justify-content: space-between;
+    color: gray;
+    margin: 25px 0 10px;
+    font-size: 12px;
+}
+
+.track {
+    height: 5px;
+    background: #444;
+    border-radius: 10px;
+}
+
+.fill {
+    height: 5px;
+    background: #bd8be0;
+    border-radius: 10px;
+}
+
+.question {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.options {
+    display: grid;
+    gap: 10px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    text-align: left;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.option:hover {
+    border-color: #bd8be0;
+    background: #29202e;
+}
+
+.option input {
+    margin-right: 10px;
+    accent-color: #bd8be0;
+}
+
+/* FEEDBACK BOX */
+
+.feedback {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    background: #291d30;
+    border: 1px solid #bd8be0;
+    border-radius: 10px;
+    color: #e5c9fa;
+}
+
+.feedback:empty {
+    display: none !important;
+}
+
+.question-screen:has(input:checked) .feedback {
+    display: block;
+}
+
+.feedback p {
+    display: none;
+    margin: 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: #eee6ff;
+    color: #4b356e;
+    font-weight: bold;
+}
+
+.feedback .mini-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* QUESTION 1 FEEDBACK */
+
+#q1:has(#rice:checked) .rice-feedback { display: block; }
+#q1:has(#icecream:checked) .icecream-feedback { display: block; }
+#q1:has(#noodles:checked) .noodles-feedback { display: block; }
+#q1:has(#cake:checked) .cake-feedback { display: block; }
+
+/* QUESTION 2 FEEDBACK */
+
+#q2:has(#q2a:checked) .q2-option1 { display: block; }
+#q2:has(#q2b:checked) .q2-option2 { display: block; }
+#q2:has(#q2c:checked) .q2-option3 { display: block; }
+#q2:has(#q2d:checked) .q2-option4 { display: block; }
+
+/* QUESTION 3 FEEDBACK */
+
+#q3:has(#q3a:checked) .q3-option1 { display: block; }
+#q3:has(#q3b:checked) .q3-option2 { display: block; }
+#q3:has(#q3c:checked) .q3-option3 { display: block; }
+#q3:has(#q3d:checked) .q3-option4 { display: block; }
+
+/* QUESTION 4 FEEDBACK */
+
+#q4:has(#q4a:checked) .q4-option1 { display: block; }
+#q4:has(#q4b:checked) .q4-option2 { display: block; }
+#q4:has(#q4c:checked) .q4-option3 { display: block; }
+#q4:has(#q4d:checked) .q4-option4 { display: block; }
+
+/* QUESTION 5 FEEDBACK */
+
+#q5:has(#q5a:checked) .q5-option1 { display: block; }
+#q5:has(#q5b:checked) .q5-option2 { display: block; }
+
+/* NEXT QUESTION BUTTON */
+
+.next-link {
+    display: none;
+}
+
+.question-screen:has(input:checked) .next-link {
+    display: inline-block;
+}
+
+/* SUMMARY BOX ON FINAL SCREEN */
+
+.player-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #555;
+    background: #1b191d;
+    color: white;
+    font-size: 14px;
+}
+
+.summary-box {
+    margin-top: 18px;
+    padding: 16px;
+    background: #1b1721;
+    border: 1px solid #6d4c85;
+    border-radius: 12px;
+    white-space: pre-line;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #efe2ff;
+}
+
+.actions-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.copy-btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    background: #bd8be0;
+    color: #121112;
+}
+
+.copy-status {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #c362f3;
+}
+
+.foot {
+    text-align: center;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="shell">
+
+<div class="top">
+    <div class="logo">RAGE<span>BAIT.</span></div>
+    <div class="tag">AISHA EDITION</div>
+</div>
+
+<!-- WELCOME -->
+<section id="welcome" class="screen">
+    <div class="kicker">UNNECESSARY TEST</div>
+    <h1>CHAOS ROOM</h1>
+    <h2>Welcome 😏</h2>
+    <p class="desc">Four questions. Four choices. Answer honestly.</p>
+    <label for="playerName" class="hint">Your name (optional):</label>
+    <input id="playerName" class="player-input" type="text" placeholder="Enter your name...">
+    <div>⚠ RAGEBAIT "<span style="color: red;">ALERT</span>"</div>
+</section>
+
+<!-- QUESTION 1 -->
+<section id="q1" class="screen question-screen">
+    <div class="progressrow">QUESTION 01 / 05 <span>20%</span></div>
+    <div class="track"><div class="fill" style="width:20%"></div></div>
+    <div class="question">What do you think your favorite sister likes?</div>
+    <div class="options">
+        <label class="option"><input type="radio" name="q1" id="rice" value="Rice">Rice</label>
+        <label class="option"><input type="radio" name="q1" id="icecream" value="Icecream">Icecream</label>
+        <label class="option"><input type="radio" name="q1" id="noodles" value="Kheema Noodles">Kheema Noodles</label>
+        <label class="option"><input type="radio" name="q1" id="cake" value="Cake">Cake</label>
+    </div>
+
+    <div class="feedback">
+        <p class="rice-feedback">RICE?! Reallyy? In this generation?</p>
+        <p class="icecream-feedback">Yeahhh, Don't forget to buy me next time. 🍦</p>
+        <p class="noodles-feedback">Okay, Nice standards but nope. 😭</p>
+        <p class="cake-feedback">I'm not soo sweet, but if i'm getting it, i don't mind.</p>
+    </div>
+
+    <a href="#q2" class="start next-link">NEXT QUESTION →</a>
+</section>
+
+<!-- QUESTION 2 -->
+<section id="q2" class="screen question-screen">
+    <div class="progressrow">QUESTION 02 / 05 <span>40%</span></div>
+    <div class="track"><div class="fill" style="width:40%"></div></div>
+    <div class="question">If your sister was the president, what would you be?</div>
+
+    <div class="options">
+        <label class="option"><input type="radio" name="q2" id="q2a" value="Her personal assistant.">Her personal assistant.</label>
+        <label class="option"><input type="radio" name="q2" id="q2b" value="Security Guard">Security Guard</label>
+        <label class="option"><input type="radio" name="q2" id="q2c" value="The person she fires first.">The person she fires first.</label>
+        <label class="option"><input type="radio" name="q2" id="q2d" value="Unemployed. As usual.">Unemployed. As usual.</label>
+    </div>
+
+    <div class="feedback">
+        <p class="q2-option1">Personal assistant? More like unpaid internship.</p>
+        <p class="q2-option2">Security guard? Standards please..</p>
+        <p class="q2-option3">No worries, I'll make u work for a few dayss.</p>
+        <p class="q2-option4">Literally gave up..</p>
+    </div>
+
+    <a href="#q3" class="start next-link">NEXT QUESTION →</a>
+</section>
+
+<!-- QUESTION 3 -->
+<section id="q3" class="screen question-screen">
+    <div class="progressrow">QUESTION 03 / 05 <span>60%</span></div>
+    <div class="track"><div class="fill" style="width:60%"></div></div>
+    <div class="question">Your sister gets a boyfriend. What's your reaction?</div>
+
+    <div class="options">
+        <label class="option"><input type="radio" name="q3" id="q3a" value="Finally, someone else can tolerate her.">Finally, someone else can tolerate her.</label>
+        <label class="option"><input type="radio" name="q3" id="q3b" value="Background check immediately.">Background check immediately.</label>
+        <label class="option"><input type="radio" name="q3" id="q3c" value="I need his full family history.">I need his full family history.</label>
+        <label class="option"><input type="radio" name="q3" id="q3d" value="So when is the breakup?">So when is the breakup?</label>
+    </div>
+    <div class="feedback">
+        <p class="q3-option1">Imagine being so difficult that your brother celebrates your replacement.</p>
+        <p class="q3-option2">Sit down, detective brother.😭</p>
+        <p class="q3-option3">Personal bodyguard.</p>
+        <p class="q3-option4">No comments.</p>
+    </div>
+
+    <a href="#q4" class="start next-link">NEXT QUESTION →</a>
+</section>
+
+<!-- QUESTION 4 -->
+<section id="q4" class="screen question-screen">
+    <div class="progressrow">QUESTION 04 / 05 <span>80%</span></div>
+    <div class="track"><div class="fill" style="width:80%"></div></div>
+    <div class="question">Whats your favourite vegetable?</div>
+
+    <div class="options">
+        <label class="option"><input type="radio" name="q4" id="q4a" value="Onion">Onion</label>
+        <label class="option"><input type="radio" name="q4" id="q4b" value="Cabbage">Cabbage</label>
+        <label class="option"><input type="radio" name="q4" id="q4c" value="Brocolli">Brocolli</label>
+        <label class="option"><input type="radio" name="q4" id="q4d" value="Potato">Potato</label>
+    </div>
+
+    <div class="feedback">
+        <p class="q4-option1">That's not a guess, that's a cry for help.</p>
+        <p class="q4-option2">That seems like a layer of disappointment.</p>
+        <p class="q4-option3">At least broccoli is good for the brain.</p>
+        <p class="q4-option4">An ungrateful potato. Must be mashed.</p>
+    </div>
+    <a href="#q5" class="start next-link">NEXT QUESTION →</a>
+</section>
+
+<!-- QUESTION 5 -->
+<section id="q5" class="screen question-screen">
+    <div class="progressrow">QUESTION 05 / 05 <span>100%</span></div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <div class="question">Your wife says she doesn't like your sister. What do you do?</div>
+
+    <div class="options">
+        <label class="option"><input type="radio" name="q5" id="q5a" value="Defend my wife.">Defend my wife.</label>
+        <label class="option"><input type="radio" name="q5" id="q5b" value="Defend my sister.">Defend my sister.</label>
+    </div>
+    <div class="feedback">
+        <p class="q5-option1">"She got one ring and I got replaced."</p>
+        <p class="q5-option2">Congratulations, you've failed your marriage before it even started.<span class="mini-note">Its me anyway..hehe.</span></p>
+    </div>
+    <a href="#result" class="start next-link" id="seeResultBtn">SEE FINAL MESSAGE ↗</a>
+</section>
+
+<!-- FINAL SCREEN -->
+<section id="result" class="screen">
+    <div class="kicker">THE DAMAGE REPORT</div>
+    <h1><span>GAME</span> OVER.</h1>
+    <h2>Congratulations, You've passed🤭.</h2>
+    <p class="desc">Hats off... Your ego may need some recovery time.</p>
+    <div><span style="color: red;">⚠"NO COMPLAINTS"</span><h5>(RATE IT)</h5></div>
+    <h5>HEHE</h5>
+
+    <div class="summary-box" id="summaryBox">Answer questions to see summary.</div>
+
+    <div class="actions-row">
+        <button type="button" class="copy-btn" id="copyBtn">COPY ANSWERS</button>
+        <span class="copy-status" id="copyStatus"></span>
+    </div>
+
+    <a href="#welcome" class="restart">PLAY AGAIN ↻</a>
+</section>
+
+</div>
+
+<script>
+const questions = [
+    { name: "q1", label: "Q1 (Favorite sister likes)" },
+    { name: "q2", label: "Q2 (Role as president)" },
+    { name: "q3", label: "Q3 (Sister gets boyfriend)" },
+    { name: "q4", label: "Q4 (Favorite vegetable)" },
+    { name: "q5", label: "Q5 (Wife vs sister)" }
+];
+
+function buildSummary() {
+    const rawName = document.getElementById("playerName").value.trim();
+    const player = rawName || "Anonymous";
+    const lines = [`Player: ${player}`];
+
+    for (const q of questions) {
+        const checked = document.querySelector(`input[name="${q.name}"]:checked`);
+        lines.push(`${q.label}: ${checked ? checked.value : "No answer"}`);
+    }
+
+    const text = lines.join("\n");
+    document.getElementById("summaryBox").textContent = text;
+    return text;
+}
+
+document.querySelectorAll('input[type="radio"], #playerName').forEach((el) => {
+    el.addEventListener("change", buildSummary);
+    el.addEventListener("input", buildSummary);
+});
+
+window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#result") {
+        buildSummary();
+    }
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+    const text = buildSummary();
+    const status = document.getElementById("copyStatus");
+    try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied! Paste it in chat.";
+    } catch {
+        status.textContent = "Select and copy the box above manually.";
+    }
+});
+
+buildSummary();
+</script>
+</body>
+</html>
